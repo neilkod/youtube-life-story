@@ -18,10 +18,12 @@ Results auto-save in your browser and can be exported as JSON or Markdown, or sh
 ## Getting your watch history
 
 1. Go to [takeout.google.com](https://takeout.google.com)
-2. Click **Deselect all**, then select only **YouTube and YouTube Music**
-3. Click the arrow next to YouTube and Music → select **Specific data to include** → check only **History**
-4. Export and download the ZIP
-5. Find `watch-history.json` or `watch-history.html` inside `Takeout/YouTube and YouTube Music/history/`
+2. Click **Deselect all**
+3. Scroll down and check **YouTube and YouTube Music** only
+4. Click the arrow next to it → **All YouTube data included** → deselect everything, then check **History** only — this is the only data the app needs, and it keeps the export small
+5. Click **Next step** → **Create export** and download the ZIP when it's ready
+6. Open the ZIP and navigate to `Takeout / YouTube and YouTube Music / history /`
+7. Upload `watch-history.json` or `watch-history.html` into the app
 
 ## Local setup
 

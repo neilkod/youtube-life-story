@@ -107,12 +107,15 @@ export default function Home() {
 
             <div className="mt-8 space-y-4">
               <div className="bg-blue-50 rounded-xl p-5 text-sm">
-                <p className="font-semibold text-blue-800 mb-2">How to get your data</p>
-                <ol className="list-decimal list-inside space-y-1 text-blue-700">
+                <p className="font-semibold text-blue-800 mb-2">How to export your watch history</p>
+                <ol className="list-decimal list-inside space-y-1.5 text-blue-700">
                   <li>Go to <strong>takeout.google.com</strong></li>
-                  <li>Deselect all, then select only <strong>YouTube and YouTube Music</strong></li>
-                  <li>Export and download the ZIP</li>
-                  <li>Find <code className="bg-blue-100 px-1 rounded">watch-history.json</code> or <code className="bg-blue-100 px-1 rounded">watch-history.html</code> inside the YouTube folder</li>
+                  <li>Click <strong>Deselect all</strong></li>
+                  <li>Scroll down and check <strong>YouTube and YouTube Music</strong> only</li>
+                  <li>Click the arrow next to it → <strong>All YouTube data included</strong> → deselect everything, then check <strong>History</strong> only</li>
+                  <li>Click <strong>Next step</strong> → <strong>Create export</strong> and download the ZIP</li>
+                  <li>Open the ZIP → navigate to <code className="bg-blue-100 px-1 rounded">Takeout / YouTube and YouTube Music / history /</code></li>
+                  <li>Upload <code className="bg-blue-100 px-1 rounded">watch-history.json</code> or <code className="bg-blue-100 px-1 rounded">watch-history.html</code> here</li>
                 </ol>
               </div>
 
