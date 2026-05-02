@@ -109,7 +109,25 @@ export default function Home() {
           <>
             <FileUpload onFile={handleFile} disabled={false} />
 
-            <div className="mt-8">
+            <div className="mt-8 space-y-4">
+              <div className="bg-gray-50 border border-gray-200 rounded-xl p-5 text-sm text-gray-600">
+                <p className="font-semibold text-gray-800 mb-3">How this works</p>
+                <div className="space-y-2">
+                  <div className="flex items-start gap-2.5">
+                    <span className="flex-shrink-0 mt-0.5">①</span>
+                    <span><strong>Your file is read on your device.</strong> When you upload your watch history, it's processed entirely in your browser. The file itself is never sent anywhere.</span>
+                  </div>
+                  <div className="flex items-start gap-2.5">
+                    <span className="flex-shrink-0 mt-0.5">②</span>
+                    <span><strong>Only a summary reaches the AI.</strong> We extract just the video titles, channel names, and dates — a compact list, like a reading list — and send that to Google's AI for analysis.</span>
+                  </div>
+                  <div className="flex items-start gap-2.5">
+                    <span className="flex-shrink-0 mt-0.5">③</span>
+                    <span><strong>Results stay with you.</strong> Your life story is saved in your browser only. We don't store it on any server. You can export it or delete it whenever you like.</span>
+                  </div>
+                </div>
+              </div>
+
               <div className="bg-blue-50 rounded-xl p-5 text-sm">
                 <p className="font-semibold text-blue-800 mb-2">How to export your watch history</p>
                 <ol className="list-decimal list-inside space-y-1.5 text-blue-700">
