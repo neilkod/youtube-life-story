@@ -11,8 +11,8 @@ export function FileUpload({ onFile, disabled }: FileUploadProps) {
   const [dragging, setDragging] = useState(false);
 
   function handleFile(file: File) {
-    if (!file.name.endsWith('.json')) {
-      alert('Please upload a .json file from Google Takeout.');
+    if (!file.name.endsWith('.json') && !file.name.endsWith('.html')) {
+      alert('Please upload your watch-history.json or watch-history.html from Google Takeout.');
       return;
     }
     const reader = new FileReader();
@@ -40,12 +40,12 @@ export function FileUpload({ onFile, disabled }: FileUploadProps) {
       ].join(' ')}
     >
       <div className="text-5xl mb-4">📺</div>
-      <p className="text-gray-800 font-semibold text-lg">Drop your watch-history.json here</p>
+      <p className="text-gray-800 font-semibold text-lg">Drop your watch-history.json or .html here</p>
       <p className="text-gray-400 text-sm mt-1">or click to browse</p>
       <input
         ref={inputRef}
         type="file"
-        accept=".json"
+        accept=".json,.html"
         className="hidden"
         disabled={disabled}
         onChange={(e) => {

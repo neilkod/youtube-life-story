@@ -5,23 +5,37 @@ type ChapterWithoutNarrative = Omit<Chapter, 'narrative'>;
 
 function getModel() {
   const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY!);
+  // gemini-2.5-flash is a thinking model — omit responseMimeType as it
+  // can conflict with the internal reasoning output. Use prompt-level JSON
+  // instructions instead, with high maxOutputTokens to avoid truncation.
   return genAI.getGenerativeModel({
-    model: 'gemini-2.0-flash',
+    model: 'gemini-2.5-flash',
     generationConfig: {
-      responseMimeType: 'application/json',
-      maxOutputTokens: 8192,
+      maxOutputTokens: 32768,
     },
   });
 }
 
 function extractJSON(text: string): unknown {
-  try {
-    return JSON.parse(text);
-  } catch {
-    const match = text.match(/```(?:json)?\s*([\s\S]*?)\s*```/);
-    if (match) return JSON.parse(match[1]);
-    throw new Error('Could not parse Gemini response as JSON');
+  // Strip any thinking/preamble text before the first { or [
+  const jsonStart = Math.min(
+    text.indexOf('{') === -1 ? Infinity : text.indexOf('{'),
+    text.indexOf('[') === -1 ? Infinity : text.indexOf('[')
+  );
+  if (jsonStart !== Infinity) {
+    try {
+      return JSON.parse(text.slice(jsonStart));
+    } catch { /* fall through */ }
   }
+  // Try stripping markdown fences
+  const fenced = text.match(/```(?:json)?\s*([\s\S]*?)\s*```/);
+  if (fenced) {
+    try {
+      return JSON.parse(fenced[1]);
+    } catch { /* fall through */ }
+  }
+  console.error('Raw Gemini response (first 500 chars):', text.slice(0, 500));
+  throw new Error('Could not parse Gemini response as JSON');
 }
 
 export async function identifyChapters(formattedEntries: string): Promise<{
@@ -45,7 +59,7 @@ For each chapter return:
 
 Also return recurringThemes: topics or interests spanning 3 or more chapters.
 
-Return ONLY valid JSON:
+Your response must be ONLY a valid JSON object with no other text, no markdown, no explanation:
 {
   "chapters": [
     {
@@ -83,7 +97,7 @@ For EACH chapter, write 2-3 paragraphs of narrative prose. The writing should:
 
 Return the exact same JSON structure with a "narrative" string field added to each chapter object. Paragraphs separated by \\n\\n.
 
-Return ONLY valid JSON, no markdown:
+Your response must be ONLY a valid JSON object with no other text, no markdown, no explanation:
 { "chapters": [...same structure with narrative field added...] }`;
 
   const result = await model.generateContent(prompt);

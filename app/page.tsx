@@ -40,7 +40,10 @@ export default function Home() {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ formattedEntries }),
         });
-        if (!chaptersRes.ok) throw new Error('Chapter identification failed');
+        if (!chaptersRes.ok) {
+          const body = await chaptersRes.json().catch(() => ({}));
+          throw new Error(body.error ?? 'Chapter identification failed');
+        }
         const { chapters, recurringThemes } = await chaptersRes.json();
 
         setStep('narrative');
@@ -63,7 +66,16 @@ export default function Home() {
           recurringThemes,
         };
 
+        // Build title → YouTube URL index from parsed entries
+        const titleIndex: Record<string, string> = {};
+        history.entries.forEach((e) => {
+          if (e.videoId) titleIndex[e.title] = `https://www.youtube.com/watch?v=${e.videoId}`;
+        });
+
         sessionStorage.setItem('analysis', JSON.stringify(result));
+        sessionStorage.setItem('titleIndex', JSON.stringify(titleIndex));
+        localStorage.setItem('yt-life-story', JSON.stringify(result));
+        localStorage.setItem('yt-life-story-index', JSON.stringify(titleIndex));
         setStep('done');
         router.push('/results');
       } catch (err) {
@@ -100,7 +112,7 @@ export default function Home() {
                   <li>Go to <strong>takeout.google.com</strong></li>
                   <li>Deselect all, then select only <strong>YouTube and YouTube Music</strong></li>
                   <li>Export and download the ZIP</li>
-                  <li>Find <code className="bg-blue-100 px-1 rounded">watch-history.json</code> inside the YouTube folder</li>
+                  <li>Find <code className="bg-blue-100 px-1 rounded">watch-history.json</code> or <code className="bg-blue-100 px-1 rounded">watch-history.html</code> inside the YouTube folder</li>
                 </ol>
               </div>
 
