@@ -92,20 +92,24 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-gray-50">
       <div className="max-w-2xl mx-auto px-6 py-16">
-        <div className="text-center mb-12">
+        <div className="text-center mb-8">
           <h1 className="text-4xl font-bold text-gray-900 mb-3">
             Your YouTube Life Story
           </h1>
-          <p className="text-lg text-gray-500">
+          <p className="text-lg text-gray-500 mb-4">
             Upload your watch history and AI will find the chapters of your life hidden in what you watched.
           </p>
+          <div className="inline-flex items-center gap-2 bg-green-50 border border-green-200 text-green-800 text-sm font-medium px-4 py-2 rounded-full">
+            <span>🔒</span>
+            <span>Your data never leaves your device — only a summary is sent to AI</span>
+          </div>
         </div>
 
         {step === 'idle' && (
           <>
             <FileUpload onFile={handleFile} disabled={false} />
 
-            <div className="mt-8 space-y-4">
+            <div className="mt-8">
               <div className="bg-blue-50 rounded-xl p-5 text-sm">
                 <p className="font-semibold text-blue-800 mb-2">How to export your watch history</p>
                 <ol className="list-decimal list-inside space-y-1.5 text-blue-700">
@@ -117,11 +121,6 @@ export default function Home() {
                   <li>Open the ZIP → navigate to <code className="bg-blue-100 px-1 rounded">Takeout / YouTube and YouTube Music / history /</code></li>
                   <li>Upload <code className="bg-blue-100 px-1 rounded">watch-history.json</code> or <code className="bg-blue-100 px-1 rounded">watch-history.html</code> here</li>
                 </ol>
-              </div>
-
-              <div className="flex items-start gap-2 text-sm text-gray-400 px-1">
-                <span className="flex-shrink-0">🔒</span>
-                <span>Your raw data never leaves your device. Only a compact summary is sent to AI for analysis.</span>
               </div>
             </div>
           </>
